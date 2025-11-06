@@ -1131,35 +1131,61 @@
         </div>
     </div>
 
-    <!-- Modal de Servicio al Cliente -->
-    <div class="modal" id="servicio-cliente-modal">
+    <!-- Modal de Agregar Prenda -->
+    <div class="modal" id="add-prenda-modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Servicio al Cliente</h2>
+                <h2>Agregar Nueva Prenda</h2>
                 <button class="close-modal">&times;</button>
             </div>
-            <form id="servicio-cliente-form">
+            <form id="add-prenda-form">
                 <div class="form-group">
-                    <label for="cliente-name">Nombre:</label>
-                    <input type="text" id="cliente-name" name="name" required>
+                    <label for="prenda-nombre">Nombre:</label>
+                    <input type="text" id="prenda-nombre" name="nombre" required>
                 </div>
                 <div class="form-group">
-                    <label for="cliente-email">Email:</label>
-                    <input type="email" id="cliente-email" name="email" required>
+                    <label for="prenda-descripcion">Descripción:</label>
+                    <textarea id="prenda-descripcion" name="descripcion" required></textarea>
                 </div>
                 <div class="form-group">
-                    <label for="cliente-phone">Teléfono:</label>
-                    <input type="tel" id="cliente-phone" name="phone">
+                    <label for="prenda-precio">Precio:</label>
+                    <input type="text" id="prenda-precio" name="precio" required placeholder="Ej: $45.99">
                 </div>
                 <div class="form-group">
-                    <label for="cliente-subject">Asunto:</label>
-                    <input type="text" id="cliente-subject" name="subject" required>
+                    <label for="prenda-imagen">URL de Imagen:</label>
+                    <input type="url" id="prenda-imagen" name="imagen" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Agregar Prenda</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Editar Prenda -->
+    <div class="modal" id="edit-prenda-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Prenda</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="edit-prenda-form">
+                <input type="hidden" id="edit-prenda-id" name="id">
+                <div class="form-group">
+                    <label for="edit-prenda-nombre">Nombre:</label>
+                    <input type="text" id="edit-prenda-nombre" name="nombre" required>
                 </div>
                 <div class="form-group">
-                    <label for="cliente-message">Mensaje:</label>
-                    <textarea id="cliente-message" name="message" required></textarea>
+                    <label for="edit-prenda-descripcion">Descripción:</label>
+                    <textarea id="edit-prenda-descripcion" name="descripcion" required></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                <div class="form-group">
+                    <label for="edit-prenda-precio">Precio:</label>
+                    <input type="text" id="edit-prenda-precio" name="precio" required placeholder="Ej: $45.99">
+                </div>
+                <div class="form-group">
+                    <label for="edit-prenda-imagen">URL de Imagen:</label>
+                    <input type="url" id="edit-prenda-imagen" name="imagen" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Actualizar Prenda</button>
             </form>
         </div>
     </div>
