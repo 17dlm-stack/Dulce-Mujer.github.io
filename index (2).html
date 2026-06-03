@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Mujer - Tienda de Ropa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --rosa-pastel: #c9a84c;
+            --rosa-claro: #f0d080;
+            --naranja-pastel: #7b3fa0;
+            --blanco: #ffffff;
+            --gris-claro: #1a1a2e;
+            --texto-oscuro: #ffffff;
+            --negro: #0d0d0d;
+            --morado: #6a1fa8;
+            --morado-claro: #9b59b6;
+            --dorado: #c9a84c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0d0d0d;
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: #0d0d0d;
+            box-shadow: 0 2px 10px rgba(201,168,76,0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            color: var(--dorado);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--dorado);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--dorado);
+            color: #0d0d0d;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--morado);
+            color: #ffffff;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0d0d0d 0%, #3a1060 50%, #1a1a2e 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: #ffffff;
+            border-bottom: 2px solid var(--dorado);
+        }
+        
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--dorado);
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ffffff;
+        }
+        
+        /* Cortina de Prendas */
+        .prendas-section {
+            padding: 60px 0;
+            background-color: #111111;
+        }
+        
+        .prendas-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 28px;
+            color: var(--dorado);
+        }
+        
+        .prendas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .prenda-card {
+            background-color: #1e1e2e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            transition: transform 0.3s;
+            border: 1px solid rgba(201,168,76,0.2);
+        }
+
+        .prenda-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .prenda-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .prenda-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .prenda-info {
+            padding: 15px;
+        }
+
+        .prenda-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .prenda-info p {
+            color: #bbbbbb;
+            margin-bottom: 15px;
+        }
+
+        .prenda-price {
+            font-weight: bold;
+            color: var(--dorado);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--dorado);
+            color: #0d0d0d;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--morado);
+            color: #ffffff;
+        }
+        
+        /* Secciones de Información */
+        .info-section {
+            padding: 60px 0;
+            background-color: #0d0d0d;
+        }
+        
+        .info-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 28px;
+            color: var(--dorado);
+        }
+        
+        .info-item {
+            margin-bottom: 30px;
+            background-color: #1e1e2e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(201,168,76,0.15);
+        }
+        
+        .info-header {
+            padding: 15px 20px;
+            background-color: var(--morado);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .info-header h3 {
+            margin: 0;
+            color: #ffffff;
+        }
+        
+        .info-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        }
+        
+        .info-content.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        /* Formularios */
+        .form-section {
+            padding: 60px 0;
+            background-color: #111111;
+        }
+        
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #1e1e2e;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            border: 1px solid rgba(201,168,76,0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--dorado);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(201,168,76,0.3);
+            border-radius: 5px;
+            font-size: 16px;
+            background-color: #0d0d0d;
+            color: #ffffff;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #888;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--texto-oscuro);
+            color: var(--blanco);
+            padding: 40px 0 20px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .footer-links h3,
+        .footer-social h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: var(--blanco);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--dorado);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--dorado);
+            color: #0d0d0d;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--morado);
+            color: #ffffff;
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .slogan {
+            font-style: italic;
+            margin-top: 10px;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: #1e1e2e;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.6);
+            border: 1px solid rgba(201,168,76,0.25);
+            color: #ffffff;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #aaa;
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            background-color: #1e1e2e;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            border: 1px solid rgba(201,168,76,0.2);
+            color: #ffffff;
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .admin-prendas-list {
+            margin-top: 20px;
+        }
+        
+        .admin-prenda-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: #0d0d0d;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            color: #ffffff;
+            border: 1px solid rgba(201,168,76,0.1);
+        }
+        
+        .admin-prenda-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-danger {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #ff5252;
+        }
+
+        /* Carrito de Compras */
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--dorado);
+            margin-right: 15px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--morado);
+            color: #ffffff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .cart-modal .modal-content {
+            max-width: 600px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(201,168,76,0.2);
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .cart-item-details h4 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .cart-item-details p {
+            margin: 5px 0 0 0;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .cart-item-price {
+            font-weight: bold;
+            color: var(--dorado);
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            background-color: var(--dorado);
+            color: #0d0d0d;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--morado);
+            color: #ffffff;
+        }
+
+        .remove-btn {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .remove-btn:hover {
+            background-color: #ff5252;
+        }
+
+        .cart-total {
+            padding: 20px;
+            border-top: 2px solid var(--dorado);
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--dorado);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: #aaa;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .payment-method-btn {
+            padding: 15px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .user-actions {
+                margin-top: 15px;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .payment-methods {
+                gap: 10px;
+            }
+
+            .payment-method-btn {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-female" style="font-size: 40px; color: var(--rosa-pastel); margin-right: 10px;"></i>
+                <h1>Dulce Mujer</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link" data-target="inicio">Inicio</a></li>
+                    <li><a href="#" class="nav-link" data-target="introduccion">Introducción</a></li>
+                    <li><a href="#" class="nav-link" data-target="mision">Misión</a></li>
+                    <li><a href="#" class="nav-link" data-target="vision">Visión</a></li>
+                    <li><a href="#" class="nav-link" data-target="valores">Valores</a></li>
+                    <li><a href="#" class="nav-link" data-target="contacto">Contáctanos</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div class="cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <button class="btn btn-primary" id="servicio-cliente-btn">Servicio al Cliente</button>
+                <button class="btn btn-primary" id="login-btn">Iniciar Sesión</button>
+                <button class="btn btn-primary" id="admin-login-btn">Admin</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Moda que Expresa Tu Dulzura</h2>
+            <p>Descubre nuestra colección exclusiva de ropa femenina diseñada para realzar tu belleza natural y comodidad.</p>
+        </div>
+    </section>
+
+    <!-- Cortina de Prendas -->
+    <section class="prendas-section" id="prendas">
+        <div class="container">
+            <h2>Nuestras Prendas Destacadas</h2>
+            <div class="prendas-grid" id="prendas-grid">
+                <!-- Las prendas se cargarán dinámicamente aquí -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Secciones de Información -->
+    <section class="info-section">
+        <div class="container">
+            <h2>Conoce Más Sobre Nosotros</h2>
+
+            <div class="info-item">
+                <div class="info-header" data-target="introduccion-content">
+                    <h3>Introducción</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="info-content" id="introduccion-content">
+                    <p>Dulce Mujer es una empresa dedicada a ofrecer prendas de vestir que combinan estilo, comodidad y calidad. Nuestro objetivo es empoderar a la mujer moderna a través de la moda, brindándole opciones que se adapten a su estilo de vida y personalidad.</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-header" data-target="mision-content">
+                    <h3>Misión</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="info-content" id="mision-content">
+                    <p>Nuestra misión es ofrecer prendas de vestir de alta calidad que reflejen la esencia femenina, promoviendo la confianza y autoestima de nuestras clientas a través de diseños innovadores y materiales de primera calidad.</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-header" data-target="vision-content">
+                    <h3>Visión</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="info-content" id="vision-content">
+                    <p>Ser la marca de ropa femenina líder en el mercado, reconocida por nuestra calidad, innovación y compromiso con la satisfacción de nuestras clientas, expandiendo nuestra presencia a nivel nacional e internacional.</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-header" data-target="valores-content">
+                    <h3>Valores</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="info-content" id="valores-content">
+                    <ul>
+                        <li>Calidad en cada prenda</li>
+                        <li>Compromiso con la satisfacción del cliente</li>
+                        <li>Innovación en diseños y tendencias</li>
+                        <li>Responsabilidad social y ambiental</li>
+                        <li>Trabajo en equipo y respeto mutuo</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-header" data-target="contacto-content">
+                    <h3>Contáctanos</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="info-content" id="contacto-content">
+                    <p>Estamos aquí para atenderte. Puedes contactarnos a través de:</p>
+                    <ul>
+                        <li>Teléfono: 3014148138</li>
+                        <li>Email: danielmpr64@gmail.com</li>
+                        <li>Dirección: Carrera 9h #39-57 sur, Bogotá</li>
+                    </ul>
+                    <p>O utiliza nuestro formulario de contacto para enviarnos un mensaje directo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-logo">
+                    <h2>Dulce Mujer</h2>
+                    <p class="slogan">"Donde la elegancia se encuentra con la comodidad"</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-target="inicio">Inicio</a></li>
+                        <li><a href="#" class="nav-link" data-target="prendas">Prendas</a></li>
+                        <li><a href="#" class="nav-link" data-target="introduccion">Introducción</a></li>
+                        <li><a href="#" class="nav-link" data-target="contacto">Contáctanos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h3>Síguenos</h3>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.pinterest.com/"><i class="fab fa-pinterest"></i></a>
+                        <a href="https://www.tiktok.com/"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.youtube.com/@DulceMujer_2025"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Dulce Mujer. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Login -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Iniciar Sesión</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña:</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                <p style="margin-top: 15px; text-align: center;">¿No tienes cuenta? <a href="#" id="show-register">Regístrate aquí</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Registrarse</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-name">Nombre:</label>
+                    <input type="text" id="register-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email:</label>
+                    <input type="email" id="register-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Contraseña:</label>
+                    <input type="password" id="register-password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm">Confirmar Contraseña:</label>
+                    <input type="password" id="register-confirm" name="confirm" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Registrarse</button>
+                <p style="margin-top: 15px; text-align: center;">¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión aquí</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Admin Login -->
+    <div class="modal" id="admin-login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Acceso Administrador</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-password">Contraseña:</label>
+                    <input type="password" id="admin-password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Acceder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal del Carrito -->
+    <div class="modal cart-modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Carrito de Compras</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+<div id="cart-content">
+                <!-- Contenido del carrito se cargará aquí -->
+            </div>
+
+    <!-- (Nota) En caso de usar XAMPP, mantén este archivo sin cambios fuera de la parte de registro -->
+        </div>
+    </div>
+
+    <!-- Modal de Selección de Método de Pago -->
+    <div class="modal" id="payment-selection-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Seleccionar Método de Pago</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="payment-methods">
+                <button class="btn btn-primary payment-method-btn" data-method="nequi">Nequi</button>
+                <button class="btn btn-primary payment-method-btn" data-method="paypal">Paypal</button>
+                <button class="btn btn-primary payment-method-btn" data-method="daviplata">Daviplata</button>
+                <button class="btn btn-primary payment-method-btn" data-method="tarjeta">Tarjeta de Crédito/Débito</button>
+                <button class="btn btn-primary payment-method-btn" data-method="efectivo">Efectivo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Pago Nequi -->
+    <div class="modal" id="nequi-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pago con Nequi</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="nequi-form">
+                <div class="form-group">
+                    <label for="nequi-phone">Número de Teléfono:</label>
+                    <input type="tel" id="nequi-phone" name="phone" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Pagar con Nequi</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Pago Paypal -->
+    <div class="modal" id="paypal-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pago con Paypal</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="paypal-form">
+                <div class="form-group">
+                    <label for="paypal-email">Email de Paypal:</label>
+                    <input type="email" id="paypal-email" name="email" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Pagar con Paypal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Pago Daviplata -->
+    <div class="modal" id="daviplata-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pago con Daviplata</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="daviplata-form">
+                <div class="form-group">
+                    <label for="daviplata-phone">Número de Teléfono:</label>
+                    <input type="tel" id="daviplata-phone" name="phone" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Pagar con Daviplata</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Pago Tarjeta -->
+    <div class="modal" id="tarjeta-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pago con Tarjeta</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="tarjeta-form">
+                <div class="form-group">
+                    <label for="card-number">Número de Tarjeta:</label>
+                    <input type="text" id="card-number" name="cardNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="expiry-date">Fecha de Expiración (MM/YY):</label>
+                    <input type="text" id="expiry-date" name="expiry" required>
+                </div>
+                <div class="form-group">
+                    <label for="cvv">CVV:</label>
+                    <input type="text" id="cvv" name="cvv" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Pagar con Tarjeta</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Pago Efectivo -->
+    <div class="modal" id="efectivo-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pago en Efectivo</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="efectivo-form">
+                <div class="form-group">
+                    <label for="delivery-address">Dirección de Entrega:</label>
+                    <textarea id="delivery-address" name="address" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Confirmar Pago en Efectivo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Agregar Prenda -->
+    <div class="modal" id="add-prenda-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Agregar Nueva Prenda</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="add-prenda-form">
+                <div class="form-group">
+                    <label for="prenda-nombre">Nombre:</label>
+                    <input type="text" id="prenda-nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="prenda-descripcion">Descripción:</label>
+                    <textarea id="prenda-descripcion" name="descripcion" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="prenda-precio">Precio:</label>
+                    <input type="text" id="prenda-precio" name="precio" required placeholder="Ej: $45.99">
+                </div>
+                <div class="form-group">
+                    <label for="prenda-imagen">URL de Imagen:</label>
+                    <input type="url" id="prenda-imagen" name="imagen" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Agregar Prenda</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Editar Prenda -->
+    <div class="modal" id="edit-prenda-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Prenda</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="edit-prenda-form">
+                <input type="hidden" id="edit-prenda-id" name="id">
+                <div class="form-group">
+                    <label for="edit-prenda-nombre">Nombre:</label>
+                    <input type="text" id="edit-prenda-nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-prenda-descripcion">Descripción:</label>
+                    <textarea id="edit-prenda-descripcion" name="descripcion" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-prenda-precio">Precio:</label>
+                    <input type="text" id="edit-prenda-precio" name="precio" required placeholder="Ej: $45.99">
+                </div>
+                <div class="form-group">
+                    <label for="edit-prenda-imagen">URL de Imagen:</label>
+                    <input type="url" id="edit-prenda-imagen" name="imagen" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Actualizar Prenda</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Panel de Administración -->
+    <div class="container">
+        <div class="admin-panel" id="admin-panel">
+            <h2>Panel de Administración</h2>
+            <div class="admin-actions">
+                <button class="btn btn-primary" id="add-prenda-btn">Agregar Prenda</button>
+            </div>
+
+            <!-- Formulario Registrar Cliente (DM Moda) -->
+            <div class="form-container" style="margin-top: 20px; margin-bottom: 25px;">
+                <h3 style="text-align:center; margin-bottom: 20px;">Registrar Cliente (DM Moda)</h3>
+                <form method="POST" action="Conexion Proyecto.php">
+                    <div class="form-group">
+                        <label for="cliente-nombre">Nombre:</label>
+                        <input type="text" id="cliente-nombre" name="nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cliente-correo">Correo:</label>
+                        <input type="email" id="cliente-correo" name="correo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cliente-telefono">Teléfono:</label>
+                        <input type="tel" id="cliente-telefono" name="telefono" required>
+                    </div>
+
+                    <button type="submit" name="guardar" value="1" class="btn btn-primary" style="width: 100%;">
+                        Guardar Cliente
+                    </button>
+                </form>
+                <p style="margin-top: 10px; font-size: 13px; color:#666; text-align:center;">
+                    El campo <b>id</b> es AUTO_INCREMENT.
+                </p>
+            </div>
+
+            <div class="admin-prendas-list" id="admin-prendas-list">
+                <!-- Lista de prendas para administrar -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos iniciales de prendas
+        let prendas = [
+            { id: 1, nombre: "Vestido Floral", descripcion: "Vestido elegante con estampado floral", precio: "$45.99", imagen: "https://via.placeholder.com/200x200/FFB6C1/FFFFFF?text=Vestido+Floral" },
+            { id: 2, nombre: "Blusa Casual", descripcion: "Blusa cómoda para uso diario", precio: "$29.99", imagen: "https://via.placeholder.com/200x200/FFE4E1/FFFFFF?text=Blusa+Casual" },
+            { id: 3, nombre: "Falda Plisada", descripcion: "Falda elegante con pliegues", precio: "$35.50", imagen: "https://via.placeholder.com/200x200/FFF0F5/FFFFFF?text=Falda+Plisada" },
+            { id: 4, nombre: "Pantalón de Vestir", descripcion: "Pantalón formal para ocasiones especiales", precio: "$49.99", imagen: "https://via.placeholder.com/200x200/FFE4B5/FFFFFF?text=Pantalon+Vestir" },
+            { id: 5, nombre: "Sweater Suave", descripcion: "Sweater cálido y cómodo", precio: "$39.99", imagen: "https://via.placeholder.com/200x200/FFDAB9/FFFFFF?text=Sweater+Suave" },
+            { id: 6, nombre: "Top Deportivo", descripcion: "Top para actividades físicas", precio: "$24.99", imagen: "https://via.placeholder.com/200x200/FFEFD5/FFFFFF?text=Top+Deportivo" }
+        ];
+
+        // Estado del carrito
+        let cart = [];
+
+        // Función para renderizar las prendas
+        function renderPrendas() {
+            const prendasGrid = document.getElementById('prendas-grid');
+            const adminPrendasList = document.getElementById('admin-prendas-list');
+            
+            // Limpiar contenedores
+            prendasGrid.innerHTML = '';
+            adminPrendasList.innerHTML = '';
+            
+            // Renderizar en la página principal
+            prendas.forEach(prenda => {
+                const prendaCard = document.createElement('div');
+                prendaCard.className = 'prenda-card';
+                prendaCard.innerHTML = `
+<div class="prenda-img">
+<img src="${prenda.imagen}" alt="${prenda.nombre}" loading="lazy" onerror="console.error('No se pudo cargar la imagen:', this.src); this.style.display='none';">
+                    </div>
+                    <div class="prenda-info">
+                        <h3>${prenda.nombre}</h3>
+                        <p>${prenda.descripcion}</p>
+                        <div class="prenda-price">${prenda.precio}</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(${prenda.id})">Agregar al Carrito</button>
+                    </div>
+                `;
+                prendasGrid.appendChild(prendaCard);
+            });
+            
+            // Renderizar en el panel de administración
+            prendas.forEach(prenda => {
+                const prendaItem = document.createElement('div');
+                prendaItem.className = 'admin-prenda-item';
+                prendaItem.innerHTML = `
+                    <div>
+                        <h4>${prenda.nombre}</h4>
+                        <p>${prenda.descripcion} - ${prenda.precio}</p>
+                    </div>
+                    <div class="admin-prenda-actions">
+                        <button class="btn btn-danger" onclick="eliminarPrenda(${prenda.id})">Eliminar</button>
+                    </div>
+                `;
+                adminPrendasList.appendChild(prendaItem);
+            });
+        }
+
+        // Función para agregar una prenda
+        function agregarPrenda(nombre, descripcion, precio, imagen) {
+            const nuevaPrenda = {
+                id: prendas.length > 0 ? Math.max(...prendas.map(p => p.id)) + 1 : 1,
+                nombre: nombre,
+                descripcion: descripcion,
+                precio: precio,
+                imagen: imagen
+            };
+
+            prendas.push(nuevaPrenda);
+            renderPrendas();
+            localStorage.setItem('prendas', JSON.stringify(prendas));
+        }
+
+        // Función para agregar al carrito
+        function addToCart(id) {
+            const prenda = prendas.find(p => p.id === id);
+            if (prenda) {
+                const existingItem = cart.find(item => item.id === id);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ ...prenda, quantity: 1 });
+                }
+                updateCartCount();
+                localStorage.setItem('cart', JSON.stringify(cart));
+                alert(`${prenda.nombre} agregado al carrito`);
+            }
+        }
+
+        // Función para actualizar el contador del carrito
+        function updateCartCount() {
+            const cartCount = document.getElementById('cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        // Función para aumentar cantidad
+        function increaseQuantity(id) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += 1;
+                updateCartCount();
+                localStorage.setItem('cart', JSON.stringify(cart));
+                renderCart();
+            }
+        }
+
+        // Función para disminuir cantidad
+        function decreaseQuantity(id) {
+            const item = cart.find(item => item.id === id);
+            if (item && item.quantity > 1) {
+                item.quantity -= 1;
+                updateCartCount();
+                localStorage.setItem('cart', JSON.stringify(cart));
+                renderCart();
+            }
+        }
+
+        // Función para eliminar prenda del carrito
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartCount();
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        // Función para realizar compra
+        function realizarCompra() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            alert('Compra realizada exitosamente. Gracias por tu compra!');
+            cart = [];
+            updateCartCount();
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        // Función para renderizar el carrito
+        function renderCart() {
+            const cartContent = document.getElementById('cart-content');
+            cartContent.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartContent.innerHTML = '<div class="cart-empty">Tu carrito está vacío</div>';
+                return;
+            }
+
+            let total = 0;
+            cart.forEach(item => {
+                const itemTotal = parseFloat(item.precio.replace('$', '')) * item.quantity;
+                total += itemTotal;
+
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-img">
+<img src="${item.imagen}" alt="${item.nombre}" loading="lazy" onerror="console.error('No se pudo cargar la imagen:', this.src); this.style.display='none';">
+                        </div>
+                        <div class="cart-item-details">
+                            <h4>${item.nombre}</h4>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="decreaseQuantity(${item.id})">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn" onclick="increaseQuantity(${item.id})">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cart-item-price">$${itemTotal.toFixed(2)}</div>
+                    <button class="remove-btn" onclick="removeFromCart(${item.id})">Eliminar</button>
+                `;
+                cartContent.appendChild(cartItem);
+            });
+
+            const cartTotal = document.createElement('div');
+            cartTotal.className = 'cart-total';
+            cartTotal.innerHTML = `<strong>Total: $${total.toFixed(2)}</strong>`;
+            cartContent.appendChild(cartTotal);
+
+            const purchaseBtn = document.createElement('button');
+            purchaseBtn.className = 'btn btn-primary';
+            purchaseBtn.style.marginTop = '20px';
+            purchaseBtn.style.width = '100%';
+            purchaseBtn.textContent = 'Realizar Compra';
+            purchaseBtn.onclick = realizarCompra;
+            cartContent.appendChild(purchaseBtn);
+        }
+
+        // Función para eliminar una prenda
+        function eliminarPrenda(id) {
+            if (confirm('¿Estás seguro de que quieres eliminar esta prenda?')) {
+                prendas = prendas.filter(prenda => prenda.id !== id);
+                renderPrendas();
+                localStorage.setItem('prendas', JSON.stringify(prendas));
+            }
+        }
+
+        // Cargar prendas desde localStorage si existen
+        document.addEventListener('DOMContentLoaded', function() {
+            const storedPrendas = localStorage.getItem('prendas');
+            if (storedPrendas) {
+                prendas = JSON.parse(storedPrendas);
+            }
+            
+            renderPrendas();
+            
+            // Configurar enlaces de navegación
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('data-target');
+                    
+                    if (target === 'inicio') {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else if (target === 'prendas') {
+                        document.getElementById('prendas').scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                        const content = document.getElementById(target + '-content');
+                        if (content) {
+                            // Cerrar todos los contenidos primero
+                            document.querySelectorAll('.info-content').forEach(item => {
+                                item.classList.remove('active');
+                            });
+                            
+                            // Abrir el contenido seleccionado
+                            content.classList.add('active');
+                            
+                            // Desplazar a la sección
+                            document.querySelector('.info-section').scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+            
+            // Configurar acordeón para las secciones de información
+            document.querySelectorAll('.info-header').forEach(header => {
+                header.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const content = document.getElementById(targetId);
+                    
+                    // Cerrar todos los demás contenidos
+                    document.querySelectorAll('.info-content').forEach(item => {
+                        if (item.id !== targetId) {
+                            item.classList.remove('active');
+                        }
+                    });
+                    
+                    // Alternar el contenido actual
+                    content.classList.toggle('active');
+                });
+            });
+            
+            // Configurar modales
+            const loginBtn = document.getElementById('login-btn');
+            const adminLoginBtn = document.getElementById('admin-login-btn');
+            const loginModal = document.getElementById('login-modal');
+            const adminLoginModal = document.getElementById('admin-login-modal');
+            const registerModal = document.getElementById('register-modal');
+            const closeButtons = document.querySelectorAll('.close-modal');
+            const showRegister = document.getElementById('show-register');
+            const showLogin = document.getElementById('show-login');
+            
+            loginBtn.addEventListener('click', function() {
+                loginModal.style.display = 'flex';
+            });
+            
+            adminLoginBtn.addEventListener('click', function() {
+                adminLoginModal.style.display = 'flex';
+            });
+            
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    loginModal.style.display = 'none';
+                    adminLoginModal.style.display = 'none';
+                    registerModal.style.display = 'none';
+                    document.getElementById('cart-modal').style.display = 'none';
+                });
+            });
+            
+            showRegister.addEventListener('click', function(e) {
+                e.preventDefault();
+                loginModal.style.display = 'none';
+                registerModal.style.display = 'flex';
+            });
+            
+            showLogin.addEventListener('click', function(e) {
+                e.preventDefault();
+                registerModal.style.display = 'none';
+                loginModal.style.display = 'flex';
+            });
+            
+            // Cerrar modales al hacer clic fuera
+            window.addEventListener('click', function(e) {
+                if (e.target === loginModal) {
+                    loginModal.style.display = 'none';
+                }
+                if (e.target === adminLoginModal) {
+                    adminLoginModal.style.display = 'none';
+                }
+                if (e.target === registerModal) {
+                    registerModal.style.display = 'none';
+                }
+            });
+            
+            // Configurar formulario de login de administrador
+            document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const password = document.getElementById('admin-password').value;
+                
+                if (password === '17danielm2009') {
+                    document.getElementById('admin-panel').style.display = 'block';
+                    adminLoginModal.style.display = 'none';
+                    document.getElementById('admin-password').value = '';
+                    alert('Acceso concedido al panel de administración');
+                } else {
+                    alert('Contraseña incorrecta');
+                }
+            });
+            
+            // Configurar botón para agregar prenda
+            document.getElementById('add-prenda-btn').addEventListener('click', function() {
+                const nombre = prompt('Nombre de la prenda:');
+                if (nombre) {
+                    const descripcion = prompt('Descripción de la prenda:');
+                    if (descripcion) {
+                        const precio = prompt('Precio de la prenda:');
+                        if (precio) {
+                            const imagen = prompt('URL de la imagen de la prenda:');
+                            if (imagen) {
+                                agregarPrenda(nombre, descripcion, precio, imagen);
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Configurar icono del carrito
+            document.getElementById('cart-icon').addEventListener('click', function() {
+                renderCart();
+                document.getElementById('cart-modal').style.display = 'flex';
+            });
+
+            // Cargar carrito desde localStorage si existe
+            const storedCart = localStorage.getItem('cart');
+            if (storedCart) {
+                cart = JSON.parse(storedCart);
+                updateCartCount();
+            }
+            
+            // Configurar enlaces de redes sociales
+            const whatsappLink = document.getElementById('whatsapp-link');
+            const facebookLink = document.getElementById('facebook-link');
+            const instagramLink = document.getElementById('instagram-link');
+            const youtubeLink = document.getElementById('youtube-link');
+
+            if (whatsappLink) {
+                whatsappLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Para conectar WhatsApp: Reemplaza el href con tu enlace de WhatsApp');
+                });
+            }
+
+            if (facebookLink) {
+                facebookLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Para conectar Facebook: Reemplaza el href con tu enlace de Facebook');
+                });
+            }
+
+            if (instagramLink) {
+                instagramLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Para conectar Instagram: Reemplaza el href con tu enlace de Instagram');
+                });
+            }
+
+            if (youtubeLink) {
+                youtubeLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Para conectar YouTube: Reemplaza el href con tu enlace de YouTube');
+                });
+            }
+            
+            // Configurar registro de cuenta (POST -> registro_db.php -> redirección)
+            const registerForm = document.getElementById('register-form');
+            if (registerForm) {
+                registerForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+
+                    const name = document.getElementById('register-name').value.trim();
+                    const email = document.getElementById('register-email').value.trim();
+                    const password = document.getElementById('register-password').value;
+                    const confirm = document.getElementById('register-confirm').value;
+
+                    if (!name || !email || !password || !confirm) {
+                        alert('Completa todos los campos del registro.');
+                        return;
+                    }
+                    if (password !== confirm) {
+                        alert('Las contraseñas no coinciden.');
+                        return;
+                    }
+
+                    const formData = new FormData();
+                    formData.append('name', name);
+                    formData.append('email', email);
+                    formData.append('password', password);
+                    formData.append('confirm', confirm);
+
+                    try {
+                        const res = await fetch('registro_db.php', {
+                            method: 'POST',
+                            body: formData
+                        });
+const raw = await res.text();
+                        let data;
+                        try {
+                            data = JSON.parse(raw);
+                        } catch (jsonErr) {
+                            console.error('Respuesta no JSON:', raw);
+                            throw new Error('Respuesta inválida del servidor');
+                        }
+
+                        if (res.ok && data.success) {
+                            window.location.href = 'registro_redirigido.php?ok=1&message=' + encodeURIComponent(data.message || 'Registro exitoso');
+                        } else {
+                            window.location.href = 'registro_redirigido.php?ok=0&message=' + encodeURIComponent(data.message || 'Error al registrar');
+                        }
+                    } catch (err) {
+                        alert('Ocurrió un problema al enviar el registro.');
+                    }
+                });
+            }
+
+            // Configurar formulario de contacto (si existe)
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Mensaje enviado. Los reportes llegarán a 17danielm2009@gmail.com');
+                    this.reset();
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>
+
