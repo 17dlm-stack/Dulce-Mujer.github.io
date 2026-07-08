@@ -1,7 +1,6 @@
-- [x] Confirmar por consola/Network el error real al enviar registro
-- [x] Ajustar registro_db.php a la BD correcta: `dulce mujer` (con espacio)
-- [ ] Ajustar el front-end para mostrar error detallado si res.json() falla
-
-- [ ] Probar registro: caso éxito y caso duplicado (email repetido)
-- [ ] Probar registro con BD ya existente y permisos correctos
+ # TODO
+- [ ] Revisar `init_db.php` y localizar secciónes de datos dummy.
+- [ ] Eliminar/ajustar el seed de prendas dummy para que no inserte valores placeholder ni base64 dummy.
+- [ ] Mantener creación de tablas y lógica de admin si aplica.
+- [ ] Guardar cambios y validar que `init_db.php` siga corriendo sin errores.
 

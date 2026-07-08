@@ -718,11 +718,11 @@
                 </div>
                 <div class="info-content" id="valores-content">
                     <ul>
-                        <li>Calidad en cada prenda</li>
-                        <li>Compromiso con la satisfacción del cliente</li>
-                        <li>Innovación en diseños y tendencias</li>
-                        <li>Responsabilidad social y ambiental</li>
-                        <li>Trabajo en equipo y respeto mutuo</li>
+                        <li><strong>Calidad en cada prenda:</strong> Nos esforzamos por ofrecer prendas resistentes, cómodas y elaboradas con excelentes materiales.</li>
+                        <li><strong>Compromiso con la satisfacción del cliente:</strong> Trabajamos para brindar una atención de calidad y superar las expectativas de nuestros clientes.</li>
+                        <li><strong>Innovación en diseños y tendencias:</strong> Creamos prendas modernas inspiradas en las últimas tendencias de la moda y en las necesidades de nuestros clientes.</li>
+                        <li><strong>Responsabilidad social y ambiental:</strong> Promovemos prácticas responsables que cuidan el medio ambiente y aportan al bienestar de la comunidad.</li>
+                        <li><strong>Trabajo en equipo y respeto mutuo:</strong> Fomentamos la colaboración, la comunicación y el respeto entre todos para alcanzar nuestros objetivos.</li>
                     </ul>
                 </div>
             </div>
@@ -1046,15 +1046,31 @@
     </div>
 
     <script>
-        // Datos iniciales de prendas
-        let prendas = [
-            { id: 1, nombre: "Vestido Floral", descripcion: "Vestido elegante con estampado floral", precio: "$45.99", imagen: "https://via.placeholder.com/200x200/FFB6C1/FFFFFF?text=Vestido+Floral" },
-            { id: 2, nombre: "Blusa Casual", descripcion: "Blusa cómoda para uso diario", precio: "$29.99", imagen: "https://via.placeholder.com/200x200/FFE4E1/FFFFFF?text=Blusa+Casual" },
-            { id: 3, nombre: "Falda Plisada", descripcion: "Falda elegante con pliegues", precio: "$35.50", imagen: "https://via.placeholder.com/200x200/FFF0F5/FFFFFF?text=Falda+Plisada" },
-            { id: 4, nombre: "Pantalón de Vestir", descripcion: "Pantalón formal para ocasiones especiales", precio: "$49.99", imagen: "https://via.placeholder.com/200x200/FFE4B5/FFFFFF?text=Pantalon+Vestir" },
-            { id: 5, nombre: "Sweater Suave", descripcion: "Sweater cálido y cómodo", precio: "$39.99", imagen: "https://via.placeholder.com/200x200/FFDAB9/FFFFFF?text=Sweater+Suave" },
-            { id: 6, nombre: "Top Deportivo", descripcion: "Top para actividades físicas", precio: "$24.99", imagen: "https://via.placeholder.com/200x200/FFEFD5/FFFFFF?text=Top+Deportivo" }
-        ];
+        // Datos de prendas desde BD (prendas CRUD)
+        let prendas = [];
+
+        async function cargarPrendas() {
+            try {
+                const res = await fetch('prendas_list.php', { method: 'GET' });
+                const json = await res.json();
+                if (!json.success) {
+                    console.error(json.message || 'Error cargando prendas');
+                    return;
+                }
+                // json.data: [{id,nombre,descripcion,precio,imagen}]
+                prendas = json.data.map(p => ({
+                    id: Number(p.id),
+                    nombre: p.nombre,
+                    descripcion: p.descripcion,
+                    precio: typeof p.precio === 'number' ? `$${Number(p.precio).toFixed(2)}` : p.precio,
+                    imagen: p.imagen
+                }));
+                renderPrendas();
+            } catch (e) {
+                console.error('Error cargando prendas:', e);
+            }
+        }
+
 
         // Estado del carrito
         let cart = [];
@@ -1103,20 +1119,24 @@
             });
         }
 
-        // Función para agregar una prenda
+        // Función para agregar una prenda (ya no se usa; se gestiona con CRUD en BD)
         function agregarPrenda(nombre, descripcion, precio, imagen) {
-            const nuevaPrenda = {
-                id: prendas.length > 0 ? Math.max(...prendas.map(p => p.id)) + 1 : 1,
-                nombre: nombre,
-                descripcion: descripcion,
-                precio: precio,
-                imagen: imagen
-            };
-
-            prendas.push(nuevaPrenda);
-            renderPrendas();
-            localStorage.setItem('prendas', JSON.stringify(prendas));
+            // Mantengo la función por compatibilidad, pero delega al CRUD.
+            return prendas_create_legacy(nombre, descripcion, precio, imagen);
         }
+
+        async function prendas_create_legacy(nombre, descripcion, precio, imagen) {
+            const res = await fetch('prendas_create.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ nombre, descripcion, precio, imagen })
+            });
+            const json = await res.json();
+            if (!json.success) throw new Error(json.message || 'Error al crear');
+            await cargarPrendas();
+            return json;
+        }
+
 
         // Función para agregar al carrito
         function addToCart(id) {
@@ -1235,23 +1255,33 @@
             cartContent.appendChild(purchaseBtn);
         }
 
-        // Función para eliminar una prenda
-        function eliminarPrenda(id) {
-            if (confirm('¿Estás seguro de que quieres eliminar esta prenda?')) {
-                prendas = prendas.filter(prenda => prenda.id !== id);
-                renderPrendas();
-                localStorage.setItem('prendas', JSON.stringify(prendas));
+        // Función para eliminar una prenda (CRUD en BD)
+        async function eliminarPrenda(id) {
+            if (!confirm('¿Estás seguro de que quieres eliminar esta prenda?')) return;
+
+            try {
+                const res = await fetch('prendas_delete.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ id: String(id) })
+                });
+                const json = await res.json();
+                if (!json.success) {
+                    alert(json.message || 'Error al eliminar');
+                    return;
+                }
+                await cargarPrendas();
+            } catch (e) {
+                console.error(e);
+                alert('Error de conexión');
             }
         }
 
-        // Cargar prendas desde localStorage si existen
+
+        // Cargar prendas desde BD al iniciar
         document.addEventListener('DOMContentLoaded', function() {
-            const storedPrendas = localStorage.getItem('prendas');
-            if (storedPrendas) {
-                prendas = JSON.parse(storedPrendas);
-            }
-            
-            renderPrendas();
+            cargarPrendas();
+
             
             // Configurar enlaces de navegación
             document.querySelectorAll('.nav-link').forEach(link => {
@@ -1308,6 +1338,74 @@
             const closeButtons = document.querySelectorAll('.close-modal');
             const showRegister = document.getElementById('show-register');
             const showLogin = document.getElementById('show-login');
+
+            // Registro/Inicio de sesión (CRUD en BD)
+            document.getElementById('register-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const name = document.getElementById('register-name').value;
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+                const confirm = document.getElementById('register-confirm').value;
+
+                try {
+                    const res = await fetch('register_usuario.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: new URLSearchParams({
+                            name,
+                            email,
+                            password,
+                            confirm
+                        })
+                    });
+
+                    const json = await res.json();
+                    if (!json.success) {
+                        alert(json.message || 'Error al registrarse');
+                        return;
+                    }
+
+                    alert('Registro exitoso');
+                    document.getElementById('register-form').reset();
+                    registerModal.style.display = 'none';
+                    loginModal.style.display = 'flex';
+                } catch (err) {
+                    console.error(err);
+                    alert('Error de conexión');
+                }
+            });
+
+            document.getElementById('login-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+
+                try {
+                    const res = await fetch('login_usuario.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: new URLSearchParams({
+                            email,
+                            password
+                        })
+                    });
+
+                    const json = await res.json();
+                    if (!json.success) {
+                        alert(json.message || 'Credenciales inválidas');
+                        return;
+                    }
+
+                    alert('Bienvenido/a ' + json.user.nombre);
+                    loginModal.style.display = 'none';
+                } catch (err) {
+                    console.error(err);
+                    alert('Error de conexión');
+                }
+            });
+
             
             loginBtn.addEventListener('click', function() {
                 loginModal.style.display = 'flex';
@@ -1366,22 +1464,48 @@
                 }
             });
             
-            // Configurar botón para agregar prenda
-            document.getElementById('add-prenda-btn').addEventListener('click', function() {
+            // Configurar botón para agregar prenda (CRUD en BD)
+            document.getElementById('add-prenda-btn').addEventListener('click', async function() {
                 const nombre = prompt('Nombre de la prenda:');
-                if (nombre) {
-                    const descripcion = prompt('Descripción de la prenda:');
-                    if (descripcion) {
-                        const precio = prompt('Precio de la prenda:');
-                        if (precio) {
-                            const imagen = prompt('URL de la imagen de la prenda:');
-                            if (imagen) {
-                                agregarPrenda(nombre, descripcion, precio, imagen);
-                            }
-                        }
+                if (!nombre) return;
+
+                const descripcion = prompt('Descripción de la prenda:');
+                if (!descripcion) return;
+
+                const precio = prompt('Precio de la prenda (ej: 45.99 o $45.99):');
+                if (!precio) return;
+
+                const tituloImagen = prompt('Título/Nombre de la prenda (usado para el nombre) :');
+                if (!tituloImagen) return;
+
+                const rutaImagen = prompt('Ruta (relativa al proyecto) de la imagen en /imagenes (ej: imagenes/vestido1.jpg):');
+                if (!rutaImagen) return;
+
+                try {
+                    const res = await fetch('prendas_upload.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: new URLSearchParams({
+                            nombre: tituloImagen,
+                            descripcion,
+                            precio,
+                            imagenFilePath: rutaImagen
+                        })
+                    });
+
+                    const json = await res.json();
+                    if (!json.success) {
+                        alert(json.message || 'Error al crear prenda');
+                        return;
                     }
+                    await cargarPrendas();
+                    alert('Prenda agregada');
+                } catch (e) {
+                    console.error(e);
+                    alert('Error de conexión');
                 }
             });
+
 
             // Configurar icono del carrito
             document.getElementById('cart-icon').addEventListener('click', function() {
